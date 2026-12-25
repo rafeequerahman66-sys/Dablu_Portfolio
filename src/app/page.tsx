@@ -1,4 +1,5 @@
 import { MobileMenu } from "./components/mobile-menu";
+import { ScrollReveal } from "./components/scroll-reveal";
 
 const instagramUrl = "https://www.instagram.com/_prriiyoo_/";
 
@@ -22,6 +23,8 @@ function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
 export default function Home() {
   return (
     <>
+      <ScrollReveal />
+
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -129,25 +132,25 @@ export default function Home() {
           aria-labelledby="about-title"
         >
           <div className="section__inner about-layout">
-            <div className="section-aside">
+            <div className="section-aside" data-reveal>
               <p className="eyebrow">01 / The beginning</p>
               <span className="aside-rule" aria-hidden="true" />
               <p className="aside-note">A personal way into filmmaking.</p>
             </div>
 
             <div className="about-copy">
-              <h2 id="about-title">
+              <h2 id="about-title" data-reveal>
                 First, I watched.
                 <br />
                 Then I started to see.
               </h2>
               <div className="about-copy__body">
-                <p>
+                <p data-reveal>
                   Watching movies made me look beyond the story: at the camera
                   angles, the light, and the way an image could create a
                   feeling. That curiosity led me to filmmaking.
                 </p>
-                <p>
+                <p data-reveal data-reveal-delay="1">
                   I began by making personal videos and experimenting with
                   cameras and visual styles. Over two years of freelance
                   commercial work, that practice has grown into hands-on
@@ -157,15 +160,15 @@ export default function Home() {
               </div>
 
               <dl className="profile-facts">
-                <div>
+                <div data-reveal>
                   <dt>Practice</dt>
                   <dd>Commercial cinematography</dd>
                 </div>
-                <div>
+                <div data-reveal data-reveal-delay="1">
                   <dt>On set</dt>
                   <dd>Freelance</dd>
                 </div>
-                <div>
+                <div data-reveal data-reveal-delay="2">
                   <dt>Camera</dt>
                   <dd>Sony A7 IV</dd>
                 </div>
@@ -180,7 +183,7 @@ export default function Home() {
           aria-labelledby="approach-title"
         >
           <div className="section__inner">
-            <div className="section-heading">
+            <div className="section-heading" data-reveal>
               <div>
                 <p className="eyebrow">02 / On set</p>
                 <h2 id="approach-title">Making a feeling visible.</h2>
@@ -191,7 +194,7 @@ export default function Home() {
             </div>
 
             <div className="approach-list">
-              <article className="approach-item">
+              <article className="approach-item" data-reveal>
                 <span className="approach-item__number">01</span>
                 <div>
                   <h3>Frame with intention</h3>
@@ -209,7 +212,11 @@ export default function Home() {
                 </span>
               </article>
 
-              <article className="approach-item">
+              <article
+                className="approach-item"
+                data-reveal
+                data-reveal-delay="1"
+              >
                 <span className="approach-item__number">02</span>
                 <div>
                   <h3>Shape with light</h3>
@@ -226,7 +233,11 @@ export default function Home() {
                 </span>
               </article>
 
-              <article className="approach-item">
+              <article
+                className="approach-item"
+                data-reveal
+                data-reveal-delay="2"
+              >
                 <span className="approach-item__number">03</span>
                 <div>
                   <h3>Move with the story</h3>
@@ -246,14 +257,24 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="vision-section" id="vision" aria-labelledby="vision-title">
+        <section
+          className="vision-section"
+          id="vision"
+          aria-labelledby="vision-title"
+        >
           <div className="vision-section__inner">
-            <p className="eyebrow">03 / Looking ahead</p>
+            <p className="eyebrow" data-reveal>
+              03 / Looking ahead
+            </p>
             <div className="vision-content">
-              <span className="vision-content__mark" aria-hidden="true">
+              <span
+                className="vision-content__mark"
+                aria-hidden="true"
+                data-reveal
+              >
                 D.
               </span>
-              <div>
+              <div data-reveal data-reveal-delay="1">
                 <h2 id="vision-title">
                   A creative production house,
                   <br />
@@ -275,8 +296,10 @@ export default function Home() {
           aria-labelledby="contact-title"
         >
           <div className="section__inner contact-panel">
-            <p className="eyebrow">04 / Let’s connect</p>
-            <div className="contact-panel__body">
+            <p className="eyebrow" data-reveal>
+              04 / Let’s connect
+            </p>
+            <div className="contact-panel__body" data-reveal>
               <h2 id="contact-title">
                 Have a story
                 <br />
@@ -302,7 +325,7 @@ export default function Home() {
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer__inner">
+        <div className="site-footer__inner" data-reveal>
           <a className="footer-brand" href="#top">
             Priyabrata Sahu <span>/ Dablu</span>
           </a>

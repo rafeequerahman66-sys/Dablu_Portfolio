@@ -23,3 +23,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical site URL when deploying outside Verc
 ## Content
 
 The portfolio currently presents confirmed biography, commercial cinematography practice, camera details, and public Instagram contact. The work gallery is intentionally omitted until project media and credits are provided. Do not add project names, clients, awards, dates, or locations without confirmation.
+
+## Motion
+
+The hero keeps its CSS entrance and viewfinder glow. Content sections reveal once as they enter the viewport; the effect is progressively enhanced, respects reduced-motion preferences, and leaves all content visible when JavaScript or IntersectionObserver is unavailable.

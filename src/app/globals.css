@@ -779,6 +779,30 @@ a:hover .arrow-icon {
   color: var(--foreground);
 }
 
+[data-reveal].is-observed {
+  opacity: 0;
+  filter: blur(4px);
+  transform: translate3d(0, 24px, 0);
+}
+
+[data-reveal].is-observed.is-visible {
+  opacity: 1;
+  filter: blur(0);
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-reveal].is-observed.is-visible[data-reveal-delay="1"] {
+  transition-delay: 80ms;
+}
+
+[data-reveal].is-observed.is-visible[data-reveal-delay="2"] {
+  transition-delay: 160ms;
+}
+
 @keyframes rise-in {
   from {
     opacity: 0;
@@ -1168,5 +1192,12 @@ a:hover .arrow-icon {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [data-reveal].is-observed {
+    opacity: 1;
+    filter: none;
+    transform: none;
+    transition: none;
   }
 }
