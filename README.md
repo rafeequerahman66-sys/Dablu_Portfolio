@@ -24,7 +24,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical site URL when deploying outside Verc
 
 The portfolio currently presents confirmed biography, commercial cinematography practice, camera details, and public Instagram contact. All copy lives in `src/app/content.ts` and `src/app/page.tsx`. Do not add project names, clients, awards, dates, or locations without confirmation.
 
-The loops in `public/film/` are cut from Dablu's own shoots. To change one, replace its `.mp4` and matching `.jpg` poster and keep the file name. Titles describe the footage; brand, client and artist names are left out until confirmed.
+The loops in `public/film/` are cut from Dablu's own shoots. To change one, replace its `.mp4` and matching `.jpg` poster and keep the file name. The stills in `public/photo/` are listed in `photoRows` in `src/app/content.ts`; clicking any film or photo opens the Drive folder set in `filmsUrl`. Titles describe the footage; brand, client and artist names are left out until confirmed.
 
 ## Motion
 

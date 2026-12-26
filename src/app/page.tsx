@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { Film, FilmLink, filmsLink } from "./components/film";
 import { Arrow, Glyph } from "./components/glyph";
 import { LocalTime } from "./components/local-time";
@@ -12,6 +13,7 @@ import {
   instagramUrl,
   navLinks,
   phone,
+  photoRows,
   practice,
   processSteps,
   waysToWork,
@@ -197,6 +199,34 @@ export default function Home() {
               </a>
             ))}
           </div>
+        </section>
+
+        <section className="photos" id="photos" aria-labelledby="photos-title">
+          <h2 className="shine" id="photos-title" data-rise>
+            Photos I have made
+          </h2>
+          {photoRows.map((row) => (
+            <div className="photos__row" key={row[0].src}>
+              {row.map((photo) => (
+                <figure data-rise data-wide={photo.wide} key={photo.src}>
+                  <Image
+                    alt={photo.alt}
+                    fill
+                    sizes={
+                      photo.wide
+                        ? "(max-width: 760px) 100vw, 50vw"
+                        : "(max-width: 760px) 50vw, 23vw"
+                    }
+                    src={`/photo/${photo.src}.jpg`}
+                  />
+                  <FilmLink />
+                </figure>
+              ))}
+            </div>
+          ))}
+          <a className="text-link" {...filmsLink} data-rise>
+            See more on Google Drive <Arrow diagonal />
+          </a>
         </section>
 
         <section className="practice" aria-labelledby="practice-title">

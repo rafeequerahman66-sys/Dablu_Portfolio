@@ -11,6 +11,7 @@ export const navLinks = [
   { href: "#contact", label: "Contact" },
   { href: "#films", label: "Films" },
   { href: "#works", label: "Works" },
+  { href: "#photos", label: "Photos" },
 ];
 
 /**
@@ -67,6 +68,43 @@ export const works: Work[] = [
     glyph: "discs",
     description: "A fine pendant, a red backdrop and a smile that carries the frame.",
   },
+];
+
+/**
+ * Stills from Dablu's own shoots: /public/photo/<src>.jpg. Each row is one wide
+ * (3:2) and two tall (2:3) photos, so it fills the width at a single height.
+ */
+export const photoRows: { src: string; alt: string; wide?: boolean }[][] = [
+  [
+    { src: "stage-blue", alt: "Singer on stage in front of a blue and violet screen", wide: true },
+    { src: "stage-beams", alt: "Singer standing in front of white and gold light beams" },
+    { src: "stage-phone", alt: "Hands holding up a phone to film the concert" },
+  ],
+  [
+    { src: "car-wheel", alt: "Front wheel of a yellow sports car" },
+    { src: "car-front", alt: "Yellow sports car in a showroom at night", wide: true },
+    { src: "car-bonnet", alt: "Bonnet and grille of a dark blue sports car" },
+  ],
+  [
+    { src: "dance-smoke", alt: "Dancer with raised arms in red smoke" },
+    { src: "dance-blue", alt: "Dancers in white under blue stage light" },
+    { src: "dance-reach", alt: "A line of dancers leaning and reaching under one beam of light", wide: true },
+  ],
+  [
+    { src: "coffee-latte", alt: "Latte in a brown cup beside scattered coffee beans", wide: true },
+    { src: "coffee-pour", alt: "Water poured from a kettle into a coffee filter" },
+    { src: "coffee-brass", alt: "Filter coffee in a brass tumbler on a bed of beans" },
+  ],
+  [
+    { src: "food-cooler", alt: "Blue and green iced drink on a wooden table" },
+    { src: "food-grill", alt: "Platter of grilled meat with onion, tomato and lemon", wide: true },
+    { src: "food-shake", alt: "Chocolate shake topped with cream and a wafer" },
+  ],
+  [
+    { src: "portrait-flowers", alt: "Portrait of a woman with pink flowers and blue lipstick" },
+    { src: "dance-masks", alt: "Dancers in white and gold costumes and tall crowns" },
+    { src: "stage-fire", alt: "Singer beside a burst of flame on a dark stage", wide: true },
+  ],
 ];
 
 /** Ordered by when each craft matters: before the shoot, on set, on screen. */

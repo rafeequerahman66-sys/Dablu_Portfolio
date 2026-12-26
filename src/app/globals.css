@@ -828,6 +828,46 @@ h3,
   font-size: max(10px, calc(var(--u) * 10));
 }
 
+/* ---------- Photos: widths follow each shape, so a row shares one height ---------- */
+.photos {
+  padding: 0 var(--edge) calc(var(--u) * 200);
+}
+
+.photos > h2 {
+  width: fit-content;
+  margin-bottom: calc(var(--u) * 32);
+  padding-right: 0.1em;
+  font-size: max(18px, calc(var(--u) * 24));
+}
+
+.photos__row {
+  display: flex;
+  gap: calc(var(--u) * 24);
+  margin-bottom: calc(var(--u) * 24);
+}
+
+.photos figure {
+  position: relative;
+  overflow: hidden;
+  flex: 4 1 0;
+  aspect-ratio: 2 / 3;
+  border-radius: calc(var(--u) * 12);
+}
+
+.photos figure[data-wide] {
+  flex-grow: 9;
+  aspect-ratio: 3 / 2;
+}
+
+.photos img {
+  object-fit: cover;
+  transition: scale 1200ms var(--ease);
+}
+
+.photos figure:hover img {
+  scale: 1.04;
+}
+
 /* ---------- Practice rows ---------- */
 .practice {
   padding-bottom: calc(var(--u) * 170);
@@ -1357,6 +1397,13 @@ h3,
   }
 }
 
+/* ---------- Tablets: the full nav needs the room the menu button takes ---------- */
+@media (min-width: 761px) and (max-width: 1100px) {
+  .menu {
+    display: none;
+  }
+}
+
 /* ---------- Phones ---------- */
 @media (max-width: 760px) {
   :root {
@@ -1498,6 +1545,28 @@ h3,
     height: 62vw;
   }
 
+  .photos__row {
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .photos figure {
+    flex: 1 1 40%;
+    border-radius: 10px;
+  }
+
+  /* Wide photo on its own line, the two tall ones side by side below. */
+  .photos figure[data-wide] {
+    flex-basis: 100%;
+    order: -1;
+  }
+
+  .photos > h2 {
+    margin-bottom: 24px;
+  }
+
+  .photos,
   .practice,
   .capabilities,
   .ways {
