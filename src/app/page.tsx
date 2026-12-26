@@ -3,19 +3,10 @@ import { ScrollReveal } from "./components/scroll-reveal";
 
 const instagramUrl = "https://www.instagram.com/_prriiyoo_/";
 
-function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+function ArrowIcon() {
   return (
-    <svg
-      aria-hidden="true"
-      className="arrow-icon"
-      viewBox="0 0 20 20"
-      fill="none"
-    >
-      {diagonal ? (
-        <path d="M5 15 15 5M6 5h9v9" />
-      ) : (
-        <path d="M3 10h13m-5-5 5 5-5 5" />
-      )}
+    <svg aria-hidden="true" className="arrow-icon" viewBox="0 0 20 20" fill="none">
+      <path d="M4 10h12m-5-5 5 5-5 5" />
     </svg>
   );
 }
@@ -32,313 +23,206 @@ export default function Home() {
       <header className="site-header">
         <div className="site-header__inner">
           <a className="brand" href="#top" aria-label="Dablu, back to top">
-            <span className="brand__mark" aria-hidden="true">
-              D
-            </span>
-            <span className="brand__name">
-              <strong>Dablu</strong>
-              <span>Priyabrata Sahu</span>
-            </span>
+            <span className="brand__name">Dablu</span>
+            <span className="brand__divider" aria-hidden="true" />
+            <span className="brand__descriptor">Cinematographer</span>
           </a>
 
           <nav className="desktop-nav" aria-label="Main navigation">
             <a href="#about">About</a>
             <a href="#approach">Approach</a>
             <a href="#vision">Vision</a>
-            <a className="nav-contact" href="#contact">
-              Contact <ArrowIcon diagonal />
-            </a>
+            <a href="#contact">Contact <span aria-hidden="true">↗</span></a>
           </nav>
 
           <MobileMenu />
+          <a className="header-signature" href="#top" aria-label="Priyabrata Sahu, home">
+            Priyabrata Sahu
+          </a>
         </div>
       </header>
 
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
+          <div className="hero__atmosphere" aria-hidden="true">
+            <span className="hero__light hero__light--one" />
+            <span className="hero__light hero__light--two" />
+            <span className="hero__horizon" />
+          </div>
           <div className="hero__inner">
-            <div className="hero__eyebrow">
-              <span className="eyebrow-line" aria-hidden="true" />
-              <span>Freelance cinematographer</span>
-              <span className="hero__eyebrow-divider" aria-hidden="true">
-                /
-              </span>
-              <span>Commercial advertisements</span>
+            <div className="hero__topline">
+              <span>Independent image-maker</span>
+              <span>Commercial films</span>
             </div>
 
-            <div className="hero__composition">
-              <div className="hero__copy">
-                <p className="hero__overline">Light / Frame / Feeling</p>
-                <h1 id="hero-title">
-                  <span>Priyabrata</span>
-                  <span>
-                    Sahu<span className="hero__period">.</span>
-                  </span>
-                </h1>
-                <p className="hero__statement">
+            <div className="hero__copy">
+              <p className="hero__overline" data-reveal>
+                Light / Frame / Feeling
+              </p>
+              <h1 id="hero-title" data-reveal>
+                <span>Priyabrata</span>
+                <span>Sahu<span className="hero__period">.</span></span>
+              </h1>
+              <div className="hero__caption" data-reveal data-reveal-delay="1">
+                <p>
                   Cinematography shaped by curiosity, composition, and the
                   emotion inside a frame.
                 </p>
-
-                <div className="hero__actions">
-                  <a className="text-link" href="#about">
-                    Read my story <ArrowIcon />
-                  </a>
-                  <a
-                    className="text-link text-link--muted"
-                    href={instagramUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Instagram <ArrowIcon diagonal />
-                  </a>
-                </div>
-              </div>
-
-              <div className="viewfinder" aria-hidden="true">
-                <div className="viewfinder__halo" />
-                <svg
-                  className="viewfinder__graphic"
-                  viewBox="0 0 520 520"
-                  fill="none"
-                >
-                  <circle cx="260" cy="260" r="239" />
-                  <circle cx="260" cy="260" r="201" />
-                  <circle cx="260" cy="260" r="137" />
-                  <path d="M260 153 353 206.5v107L260 367l-93-53.5v-107L260 153Z" />
-                  <path d="m260 183 67 38.5v77L260 337l-67-38.5v-77L260 183Z" />
-                  <path d="M260 21v72m0 334v72M21 260h72m334 0h72" />
-                  <path d="M260 226v68m-34-34h68" />
-                  <circle className="viewfinder__core" cx="260" cy="260" r="8" />
-                </svg>
-                <span className="viewfinder__label">A study in seeing</span>
+                <a className="hero__scroll" href="#about">
+                  <span className="scroll-mark" aria-hidden="true" />
+                  Scroll to explore
+                </a>
               </div>
             </div>
 
             <div className="hero__foot">
-              <span>Stories beyond words</span>
-              <a href="#about" aria-label="Scroll to about Priyabrata">
-                <span className="scroll-mark" aria-hidden="true" />
-                Scroll to explore
-              </a>
-              <span>Camera / Light / Frame</span>
+              <span>Freelance cinematographer</span>
+              <span className="hero__foot-center" aria-hidden="true">●</span>
+              <span>Sony A7 IV</span>
             </div>
           </div>
         </section>
 
-        <section
-          className="section about-section"
-          id="about"
-          aria-labelledby="about-title"
-        >
-          <div className="section__inner about-layout">
-            <div className="section-aside" data-reveal>
-              <p className="eyebrow">01 / The beginning</p>
-              <span className="aside-rule" aria-hidden="true" />
-              <p className="aside-note">A personal way into filmmaking.</p>
-            </div>
-
-            <div className="about-copy">
-              <h2 id="about-title" data-reveal>
-                First, I watched.
-                <br />
-                Then I started to see.
-              </h2>
-              <div className="about-copy__body">
-                <p data-reveal>
-                  Watching movies made me look beyond the story: at the camera
-                  angles, the light, and the way an image could create a
-                  feeling. That curiosity led me to filmmaking.
-                </p>
-                <p data-reveal data-reveal-delay="1">
-                  I began by making personal videos and experimenting with
-                  cameras and visual styles. Over two years of freelance
-                  commercial work, that practice has grown into hands-on
-                  cinematography—working with directors to shape their ideas
-                  into images.
-                </p>
-              </div>
-
-              <dl className="profile-facts">
-                <div data-reveal>
-                  <dt>Practice</dt>
-                  <dd>Commercial cinematography</dd>
-                </div>
-                <div data-reveal data-reveal-delay="1">
-                  <dt>On set</dt>
-                  <dd>Freelance</dd>
-                </div>
-                <div data-reveal data-reveal-delay="2">
-                  <dt>Camera</dt>
-                  <dd>Sony A7 IV</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
+        <section className="manifesto" aria-label="Creative point of view">
+          <p className="eyebrow" data-reveal>01 / A way of seeing</p>
+          <h2 data-reveal>
+            A frame can do more than show a story.
+            <span> It can make you feel it.</span>
+          </h2>
+          <span className="manifesto__marker" aria-hidden="true">✳</span>
         </section>
 
-        <section
-          className="section approach-section"
-          id="approach"
-          aria-labelledby="approach-title"
-        >
-          <div className="section__inner">
-            <div className="section-heading" data-reveal>
-              <div>
-                <p className="eyebrow">02 / On set</p>
-                <h2 id="approach-title">Making a feeling visible.</h2>
-              </div>
-              <p className="section-heading__note">
-                The craft, from the first shot plan to the final frame.
-              </p>
-            </div>
-
-            <div className="approach-list">
-              <article className="approach-item" data-reveal>
-                <span className="approach-item__number">01</span>
-                <div>
-                  <h3>Frame with intention</h3>
-                  <p>
-                    Composition, framing, and shot planning give each image
-                    its point of view.
-                  </p>
-                </div>
-                <span className="approach-item__symbol" aria-hidden="true">
-                  <svg viewBox="0 0 56 56" fill="none">
-                    <path d="M8 18V8h10M38 8h10v10M48 38v10H38M18 48H8V38" />
-                    <circle cx="28" cy="28" r="8" />
-                    <path d="M28 4v10m0 28v10M4 28h10m28 0h10" />
-                  </svg>
-                </span>
-              </article>
-
-              <article
-                className="approach-item"
-                data-reveal
-                data-reveal-delay="1"
-              >
-                <span className="approach-item__number">02</span>
-                <div>
-                  <h3>Shape with light</h3>
-                  <p>
-                    Lighting setups help carry the atmosphere of a director’s
-                    idea into the image.
-                  </p>
-                </div>
-                <span className="approach-item__symbol" aria-hidden="true">
-                  <svg viewBox="0 0 56 56" fill="none">
-                    <circle cx="28" cy="28" r="10" />
-                    <path d="M28 4v8m0 32v8M4 28h8m32 0h8M11 11l6 6m22 22 6 6m0-34-6 6m-22 22-6 6" />
-                  </svg>
-                </span>
-              </article>
-
-              <article
-                className="approach-item"
-                data-reveal
-                data-reveal-delay="2"
-              >
-                <span className="approach-item__number">03</span>
-                <div>
-                  <h3>Move with the story</h3>
-                  <p>
-                    Camera movement and collaboration with the director bring
-                    the intended vision into focus.
-                  </p>
-                </div>
-                <span className="approach-item__symbol" aria-hidden="true">
-                  <svg viewBox="0 0 56 56" fill="none">
-                    <path d="M7 28h39m-12-12 12 12-12 12" />
-                    <path d="M7 12v32" />
-                  </svg>
-                </span>
-              </article>
-            </div>
+        <section className="about-section" id="about" aria-labelledby="about-title">
+          <div className="section-head">
+            <p className="eyebrow" data-reveal>02 / About</p>
+            <span className="section-head__note" data-reveal>Behind the camera</span>
           </div>
-        </section>
 
-        <section
-          className="vision-section"
-          id="vision"
-          aria-labelledby="vision-title"
-        >
-          <div className="vision-section__inner">
-            <p className="eyebrow" data-reveal>
-              03 / Looking ahead
-            </p>
-            <div className="vision-content">
-              <span
-                className="vision-content__mark"
-                aria-hidden="true"
-                data-reveal
-              >
-                D.
-              </span>
-              <div data-reveal data-reveal-delay="1">
-                <h2 id="vision-title">
-                  A creative production house,
-                  <br />
-                  built around stories.
-                </h2>
-                <p>
-                  My long-term goal is to build a production house focused on
-                  commercials and brand films—bringing thoughtful images and
-                  meaningful stories together.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section
-          className="section contact-section"
-          id="contact"
-          aria-labelledby="contact-title"
-        >
-          <div className="section__inner contact-panel">
-            <p className="eyebrow" data-reveal>
-              04 / Let’s connect
-            </p>
-            <div className="contact-panel__body" data-reveal>
-              <h2 id="contact-title">
-                Have a story
-                <br />
-                worth telling?
-              </h2>
+          <div className="about-layout">
+            <h2 id="about-title" data-reveal>
+              First, I watched.
+              <br />
+              Then I started to see.
+            </h2>
+            <div className="about-copy" data-reveal data-reveal-delay="1">
               <p>
-                For commercial projects and creative collaborations, reach me
-                on Instagram.
+                Movies made me curious about what happens beyond the story:
+                the camera angles, the light, and the feeling a single image
+                can leave behind.
               </p>
-              <a
-                className="contact-link"
-                href={instagramUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span>Connect on Instagram</span>
-                <ArrowIcon diagonal />
-              </a>
+              <p>
+                That curiosity became a practice. I make commercial films as a
+                freelance cinematographer, working with directors to shape
+                ideas into images.
+              </p>
             </div>
-            <span className="contact-panel__orbit" aria-hidden="true" />
           </div>
+
+          <dl className="facts-strip" aria-label="Cinematography at a glance">
+            <div data-reveal>
+              <dt>Experience</dt>
+              <dd>2 years</dd>
+            </div>
+            <div data-reveal data-reveal-delay="1">
+              <dt>Practice</dt>
+              <dd>Commercial films</dd>
+            </div>
+            <div data-reveal data-reveal-delay="2">
+              <dt>Camera</dt>
+              <dd>Sony A7 IV</dd>
+            </div>
+          </dl>
+        </section>
+
+        <section className="approach-section" id="approach" aria-labelledby="approach-title">
+          <div className="section-head">
+            <p className="eyebrow" data-reveal>03 / On set</p>
+            <span className="section-head__note" data-reveal>The craft behind the image</span>
+          </div>
+
+          <div className="approach-intro" data-reveal>
+            <h2 id="approach-title">Make the feeling visible.</h2>
+            <p>
+              A considered frame starts with listening, then finding the right
+              way to see the story.
+            </p>
+          </div>
+
+          <div className="approach-list">
+            <article className="approach-item" data-reveal>
+              <span className="approach-item__number">01</span>
+              <h3>Find the frame</h3>
+              <p>Composition and shot planning give every image its point of view.</p>
+              <span className="approach-item__arrow" aria-hidden="true">↗</span>
+            </article>
+            <article className="approach-item" data-reveal data-reveal-delay="1">
+              <span className="approach-item__number">02</span>
+              <h3>Shape the light</h3>
+              <p>Lighting sets the atmosphere and draws the eye through a scene.</p>
+              <span className="approach-item__arrow" aria-hidden="true">↗</span>
+            </article>
+            <article className="approach-item" data-reveal data-reveal-delay="2">
+              <span className="approach-item__number">03</span>
+              <h3>Move with purpose</h3>
+              <p>Camera movement and collaboration bring the director’s vision into focus.</p>
+              <span className="approach-item__arrow" aria-hidden="true">↗</span>
+            </article>
+          </div>
+        </section>
+
+        <section className="vision-section" id="vision" aria-labelledby="vision-title">
+          <p className="eyebrow" data-reveal>04 / Looking ahead</p>
+          <div className="vision-content">
+            <span className="vision-content__mark" aria-hidden="true">D.</span>
+            <div>
+              <h2 id="vision-title" data-reveal>
+                A production house
+                <br />
+                built around stories.
+              </h2>
+              <p data-reveal data-reveal-delay="1">
+                One day, I hope to build a creative production house focused
+                on commercials and brand films—bringing thoughtful images
+                and meaningful stories together.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <section className="contact-section" id="contact" aria-labelledby="contact-title">
+          <p className="eyebrow" data-reveal>05 / Get in touch</p>
+          <div className="contact-content" data-reveal>
+            <p className="contact-content__lead">For commercial projects &amp; creative collaborations</p>
+            <h2 id="contact-title">
+              Let’s make
+              <br />
+              something felt.
+            </h2>
+            <a
+              className="contact-link"
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span>Find me on Instagram</span>
+              <ArrowIcon />
+            </a>
+          </div>
+          <span className="contact-section__light" aria-hidden="true" />
         </section>
       </main>
 
       <footer className="site-footer">
-        <div className="site-footer__inner" data-reveal>
-          <a className="footer-brand" href="#top">
-            Priyabrata Sahu <span>/ Dablu</span>
-          </a>
-          <p>Cinematographer · Visual storyteller</p>
-          <a
-            className="footer-social"
-            href={instagramUrl}
-            target="_blank"
-            rel="noreferrer"
-          >
-            Instagram <ArrowIcon diagonal />
+        <div className="site-footer__meta">
+          <a href="#top">Dablu / Priyabrata Sahu</a>
+          <span>Cinematographer</span>
+          <a href={instagramUrl} target="_blank" rel="noreferrer">
+            Instagram <span aria-hidden="true">↗</span>
           </a>
         </div>
+        <a className="footer-wordmark" href="#top" aria-label="Back to top">
+          DABLU
+        </a>
       </footer>
     </>
   );

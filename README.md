@@ -26,4 +26,6 @@ The portfolio currently presents confirmed biography, commercial cinematography 
 
 ## Motion
 
-The hero keeps its CSS entrance and viewfinder glow. Content sections reveal once as they enter the viewport; the effect is progressively enhanced, respects reduced-motion preferences, and leaves all content visible when JavaScript or IntersectionObserver is unavailable.
+The visual direction follows the supplied reference's restrained, cinematic pacing: a minimal fixed navigation, oversized typography, near-black color palette, editorial section transitions, and a large closing wordmark. The reference's footage, logos, and unverified claims are not reused.
+
+Content sections reveal once as they enter the viewport; the effect is progressively enhanced, respects reduced-motion preferences, and leaves all content visible when JavaScript or IntersectionObserver is unavailable.
