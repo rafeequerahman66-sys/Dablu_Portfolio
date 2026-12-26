@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Mona_Sans } from "next/font/google";
 import "./globals.css";
 
 const vercelHost =
@@ -8,14 +8,9 @@ const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
   (vercelHost ? `https://${vercelHost}` : "http://localhost:3000");
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const mona = Mona_Sans({
+  variable: "--font-mona",
+  axes: ["wdth"],
   subsets: ["latin"],
   display: "swap",
 });
@@ -48,10 +43,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable}`}
-    >
+    <html lang="en" className={mona.variable}>
       <body>{children}</body>
     </html>
   );

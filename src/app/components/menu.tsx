@@ -1,15 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { navLinks } from "../content";
 
-const links = [
-  { href: "#about", label: "About" },
-  { href: "#approach", label: "Approach" },
-  { href: "#vision", label: "Vision" },
-  { href: "#contact", label: "Contact" },
-];
-
-export function MobileMenu() {
+export function Menu() {
   const [open, setOpen] = useState(false);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -28,32 +22,25 @@ export function MobileMenu() {
   }, [open]);
 
   return (
-    <div className="mobile-nav">
+    <div className="menu" data-open={open || undefined}>
       <button
         ref={buttonRef}
-        className="mobile-nav__toggle"
+        className="menu__toggle"
         type="button"
         aria-expanded={open}
-        aria-controls="mobile-navigation"
+        aria-controls="site-menu"
         onClick={() => setOpen((current) => !current)}
       >
         <span>{open ? "Close" : "Menu"}</span>
-        <span
-          className={`mobile-nav__icon${open ? " is-open" : ""}`}
-          aria-hidden="true"
-        >
-          <span />
-          <span />
-        </span>
       </button>
 
       {open ? (
         <nav
-          className="mobile-nav__panel"
-          id="mobile-navigation"
-          aria-label="Mobile navigation"
+          className="menu__panel"
+          id="site-menu"
+          aria-label="Menu"
         >
-          {links.map((link) => (
+          {navLinks.map((link) => (
             <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
               {link.label}
               <span aria-hidden="true">↗</span>
