@@ -1,4 +1,4 @@
-import { Film } from "./components/film";
+import { Film, FilmLink, filmsLink } from "./components/film";
 import { Arrow, Glyph } from "./components/glyph";
 import { LocalTime } from "./components/local-time";
 import { Menu } from "./components/menu";
@@ -71,6 +71,7 @@ export default function Home() {
       <main id="main">
         <section className="hero" id="top" aria-labelledby="hero-title">
           <Film name="hero" />
+          <FilmLink />
           <h1 id="hero-title">Priyabrata Sahu</h1>
           <p className="hero__line">
             I shoot commercial films – Light. Frame. Feeling. That is my way.
@@ -87,7 +88,7 @@ export default function Home() {
 
         <section className="tiles" aria-label="Four selected films">
           {works.map((work) => (
-            <a className="tile" href={`#film-${work.film}`} key={work.film}>
+            <a className="tile" {...filmsLink} key={work.film}>
               <Film name={work.film} />
               <span className="tile__label" data-rise>
                 <small>{work.kind}</small>
@@ -187,7 +188,7 @@ export default function Home() {
           </h2>
           <div className="works__grid">
             {works.map((work) => (
-              <a className="work" href={`#film-${work.film}`} key={work.film}>
+              <a className="work" {...filmsLink} key={work.film}>
                 <Film name={work.film} />
                 <h3>
                   {work.title} <Arrow />
@@ -210,7 +211,9 @@ export default function Home() {
                   <h3>{item.title}</h3>
                   <p>{item.text}</p>
                 </div>
-                <Film name={item.film} />
+                <a aria-hidden="true" tabIndex={-1} {...filmsLink}>
+                  <Film name={item.film} />
+                </a>
               </li>
             ))}
           </ol>
@@ -218,6 +221,7 @@ export default function Home() {
 
         <section className="what" aria-labelledby="what-title">
           <Film name="drive" />
+          <FilmLink />
           <h2 className="shine" id="what-title">
             What I do
           </h2>
@@ -254,6 +258,7 @@ export default function Home() {
             {capabilities.map((item) => (
               <article data-rise key={item.title}>
                 <Film name={item.film} />
+                <FilmLink />
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </article>
@@ -269,6 +274,7 @@ export default function Home() {
             {waysToWork.map((way) => (
               <article data-rise key={way.label}>
                 <Film name={way.film} />
+                <FilmLink />
                 <p className="ways__label">{way.label}</p>
                 <h3>{way.title}</h3>
                 <small>{way.note}</small>

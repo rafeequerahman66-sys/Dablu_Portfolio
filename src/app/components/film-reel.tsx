@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { works } from "../content";
-import { Film } from "./film";
+import { Film, FilmLink } from "./film";
 import { Glyph } from "./glyph";
 
 /** Pinned full-screen reel: scroll distance picks the slide and fills the bar. */
@@ -37,15 +37,6 @@ export function FilmReel() {
 
   return (
     <section className="reel" id="films" aria-label="Selected films" ref={sectionRef}>
-      {/* Scroll positions where each film is on screen, for links to land on. */}
-      {works.map((work, index) => (
-        <span
-          className="reel__stop"
-          id={`film-${work.film}`}
-          key={work.film}
-          style={{ top: `${index * 100 + 40}vh` }}
-        />
-      ))}
       <div className="reel__pin">
         <div className="reel__media">
           {works.map((work, index) => (
@@ -68,6 +59,7 @@ export function FilmReel() {
         <span className="reel__track" aria-hidden="true">
           <span ref={barRef} />
         </span>
+        <FilmLink />
       </div>
     </section>
   );

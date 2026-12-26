@@ -107,6 +107,12 @@ summary:focus-visible {
   pointer-events: none;
 }
 
+.film-link {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
 .glyph {
   width: 1em;
   height: 1em;
@@ -524,10 +530,6 @@ h3,
 .reel {
   position: relative;
   height: 500vh;
-}
-
-.reel__stop {
-  position: absolute;
 }
 
 .reel__pin {
@@ -1061,6 +1063,8 @@ h3,
 }
 
 .ways article .text-link {
+  position: relative;
+  z-index: 2;
   margin-top: auto;
 }
 

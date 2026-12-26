@@ -1,4 +1,6 @@
 export const instagramUrl = "https://www.instagram.com/_prriiyoo_/";
+/** Dablu's full films. Every video on the page opens this folder. */
+export const filmsUrl = "https://drive.google.com/drive/folders/1qwfDewg8gKvVvKgYKkv27Pja8uv7HbrL";
 export const phone = { href: "tel:+916370206191", label: "+91 63702 06191" };
 
 export const navLinks = [
